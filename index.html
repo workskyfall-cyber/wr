@@ -1,0 +1,1192 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>Премиум доступ — Восстановление аккаунтов</title>
+  <meta name="description" content="Премиум доступ к восстановлению аккаунтов — элитный сервис, защита на 1 год, предупреждения о рисках. Ограниченное предложение." />
+  <style>
+    :root{
+      --bg-1: #05060a;
+      --bg-2: #0b0f17;
+      --neon-cyan: #18f0ff;
+      --neon-magenta: #ff4ecb;
+      --ig-gradient: linear-gradient(135deg, #fd5949 0%, #d6249f 45%, #285AEB 60%);
+      --neon-green: #4be27b;
+      --glass: rgba(255,255,255,0.04);
+      --glass-2: rgba(255,255,255,0.03);
+      --accent: linear-gradient(90deg, var(--neon-magenta), var(--neon-cyan));
+      --muted: rgba(255,255,255,0.60);
+      --success: #4be27b;
+      --danger: #ff6b6b;
+      --card-radius: 14px;
+      --glass-border: rgba(255,255,255,0.08);
+      --container-max: 100%;
+      --container-width: 100%;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;}
+    body{
+      margin:0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: radial-gradient(600px 400px at 10% 10%, rgba(24,240,255,0.06), transparent),
+                  radial-gradient(600px 400px at 90% 90%, rgba(255,78,203,0.06), transparent),
+                  linear-gradient(180deg, var(--bg-1), var(--bg-2));
+      color:#e9eef8;
+      overflow-y:auto;
+      min-height:100vh;
+      padding:0;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    .animated-bg{
+      position:fixed;
+      inset:0;
+      z-index:0;
+      pointer-events:none;
+      background: conic-gradient(from 120deg at 50% 50%, rgba(24,240,255,0.03), rgba(255,78,203,0.03), rgba(24,240,255,0.03));
+      mix-blend-mode: screen;
+      opacity:0.7;
+      animation: bg-rotate 16s linear infinite;
+      filter: blur(44px) saturate(120%);
+    }
+    @keyframes bg-rotate{
+      from{transform:rotate(0deg)}
+      to{transform:rotate(360deg)}
+    }
+    .app {
+      width:100%;
+      max-width:var(--container-max);
+      z-index:1;
+      display:flex;
+      flex-direction:column;
+      gap:0;
+      margin: 0 auto;
+      padding:20px 0 28px 0;
+      min-height:100vh;
+    }
+    .frame {
+      border-radius:0;
+      padding:16px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border: none;
+      box-shadow: none;
+      backdrop-filter: blur(6px);
+      margin: 0;
+    }
+    header.topbar{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      justify-content:space-between;
+      padding:8px 6px;
+      margin-bottom: 8px;
+    }
+    .brand{
+      display:flex;
+      gap:10px;
+      align-items:center;
+    }
+    .logo {
+      width:36px;
+      height:36px;
+      border-radius:10px;
+      background:linear-gradient(135deg,#0ff 10%, #f6a 90%);
+      box-shadow: 0 6px 18px rgba(24,240,255,0.08), 0 0 20px rgba(255,78,203,0.05);
+      display:grid;
+      place-items:center;
+      color:#04111a;
+      font-weight:700;
+      font-size:16px;
+    }
+    .brand .title {
+      font-weight:700;
+      font-size:14px;
+      letter-spacing:0.2px;
+      color:#eaf6ff;
+    }
+    .brand .sub{
+      font-size:11px;
+      color:var(--muted);
+      margin-top:-2px;
+    }
+
+    /* ===== INSTAGRAM SECTION ===== */
+    .instagram-section {
+      background: var(--ig-gradient);
+      padding: 18px 16px;
+      border-radius: 0;
+      margin: 0 -16px 18px -16px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .instagram-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 20% 50%, rgba(255,255,255,0.1), transparent),
+                  radial-gradient(circle at 80% 80%, rgba(0,0,0,0.1), transparent);
+      pointer-events: none;
+    }
+    .instagram-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .ig-logo {
+      width: 48px;
+      height: 48px;
+      background: white;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      color: #E1306C;
+      font-size: 24px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+    }
+    .ig-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: white;
+      margin: 0;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+      letter-spacing: 0.5px;
+    }
+    .ig-subtitle {
+      font-size: 13px;
+      color: rgba(255,255,255,0.95);
+      margin: 0;
+      font-weight: 600;
+    }
+    .ig-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: white;
+      color: #E1306C;
+      padding: 10px 18px;
+      border-radius: 22px;
+      font-weight: 800;
+      border: none;
+      cursor: pointer;
+      transition: transform .14s, box-shadow .14s;
+      font-size: 13px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+    }
+    .ig-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+    .ig-button:active {
+      transform: scale(0.98);
+    }
+
+    /* ===== AUTO-SCROLL COMMENTS ===== */
+    .comments-carousel {
+      margin: 8px -16px 16px -16px;
+      padding: 0;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      display: flex;
+      gap: 12px;
+      padding-left: 16px;
+      padding-right: 16px;
+      padding-top: 8px;
+      padding-bottom: 8px;
+    }
+    .comments-carousel::-webkit-scrollbar {
+      display: none;
+    }
+    .comment-item {
+      flex: 0 0 auto;
+      width: 280px;
+      min-height: 110px;
+      background: linear-gradient(135deg, rgba(24,240,255,0.08), rgba(255,78,203,0.06));
+      border-radius: 12px;
+      padding: 14px;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+      position: relative;
+      overflow: hidden;
+    }
+    .comment-item::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--neon-magenta), var(--neon-cyan));
+      opacity: 0.6;
+    }
+    .comment-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .comment-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: rgba(255,255,255,0.1);
+      flex-shrink: 0;
+    }
+    .comment-user {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .comment-name {
+      font-weight: 700;
+      font-size: 12px;
+      color: #fff;
+    }
+    .comment-rating {
+      font-size: 11px;
+      color: var(--neon-green);
+      font-weight: 700;
+    }
+    .comment-text {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.4;
+      flex: 1;
+    }
+    .comment-badge {
+      font-size: 10px;
+      padding: 4px 6px;
+      background: rgba(24,240,255,0.15);
+      color: var(--neon-cyan);
+      border-radius: 6px;
+      font-weight: 700;
+      align-self: flex-start;
+      margin-top: 2px;
+    }
+
+    .main-title-meta {
+      margin-bottom:16px;
+      text-align:center;
+      padding-top:6px;
+    }
+    .main-title-meta h2 {
+      font-size:1.18em;
+      letter-spacing:0.1px;
+      font-weight:800;
+      margin: 0 auto 7px;
+      background: linear-gradient(95deg,var(--neon-magenta),var(--neon-cyan));
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      line-height: 1.3;
+    }
+    .main-title-meta p {
+      font-size:0.95em;
+      color:var(--muted);
+      margin:0 auto 12px;
+      line-height:1.43;
+      font-weight:500;
+    }
+    .testimonials-section {
+      margin-top:4px;
+      margin-bottom:12px;
+      display:flex;
+      flex-direction:column;
+      gap:13px;
+    }
+    .testimonials-row {
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+      justify-content:center;
+    }
+    .testimonial-card {
+      flex:1 1 calc(50% - 6px);
+      min-width:150px;
+      max-width:100%;
+      background:linear-gradient(119deg, rgba(24,240,255,0.04), rgba(255,78,203,0.07));
+      border-radius:12px;
+      padding:14px 13px 14px 10px;
+      backdrop-filter:blur(10px);
+      border:1px solid rgba(255,255,255,0.08);
+      display:flex;
+      align-items:flex-start;
+      gap:9px;
+      box-shadow: 0 4px 22px rgba(24,240,255,0.07);
+      opacity:0.99;
+      position:relative;
+      transition: transform .14s, box-shadow .14s;
+      min-height: 90px;
+    }
+    .testimonial-card:hover{
+      transform: translateY(-3px);
+      box-shadow:0 8px 38px rgba(24,240,255,0.11);
+    }
+    .testimonial-avatar {
+      width:34px;
+      height:34px;
+      border-radius:50%;
+      object-fit:cover;
+      background:rgba(255,255,255,0.12);
+      margin-top:4px;
+      flex-shrink:0;
+    }
+    .testimonial-body {
+      display:flex;
+      flex-direction:column;
+      gap:3px;
+      min-width:0;
+      flex:1 1 auto;
+    }
+    .testimonial-user {
+      font-weight:700;
+      font-size:12px;
+      color:#fff;
+      display:flex;
+      align-items:center;
+      gap:4px;
+      flex-wrap: wrap;
+    }
+    .testimonial-rating {
+      font-size:11px;
+      color:var(--neon-green);
+      font-weight:700;
+      letter-spacing:0.02em;
+      margin-right:2px;
+      display:inline-block;
+    }
+    .testimonial-text {
+      font-size:12px;
+      color:var(--muted);
+      font-style:italic;
+      margin-top: 0;
+      display:-webkit-box;
+      -webkit-line-clamp:3;
+      -webkit-box-orient:vertical;  
+      overflow:hidden;
+    }
+    .about-section {
+      margin: 18px 0 16px 0;
+      background:linear-gradient(129deg,rgba(30,40,65,0.09),rgba(255,255,255,0.03));
+      padding:17px 12px 17px 12px;
+      border-radius:12px;
+      border:1px solid rgba(255,255,255,0.06);
+      font-size:13px;
+      color:var(--muted);
+      line-height:1.56;
+      text-align:center;
+      font-weight:500;
+      box-shadow: 0 2px 12px rgba(24,240,255,0.07);
+    }
+    .hero {
+      margin-top:9px;
+      padding:18px;
+      border-radius:12px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border:1px solid var(--glass-border);
+      backdrop-filter: blur(10px);
+      position:relative;
+      overflow:hidden;
+    }
+    .hero::after{
+      content:"";
+      position:absolute;
+      inset: -24% -14%;
+      background: radial-gradient(400px 120px at 10% 20%, rgba(24,240,255,0.03), transparent),
+                  radial-gradient(400px 120px at 90% 80%, rgba(255,78,203,0.03), transparent);
+      pointer-events:none;
+      transform:translateY(-6px);
+    }
+    .hero .top-row{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:8px;
+    }
+    .hero h1{
+      font-size:17px;
+      margin:8px 0 10px;
+      line-height:1.15;
+      letter-spacing:0.2px;
+    }
+    .cta-row{
+      display:flex;
+      gap:9px;
+      align-items:center;
+      margin-top:10px;
+      flex-wrap: wrap;
+    }
+    .cta-btn{
+      --btn-h:42px;
+      height:var(--btn-h);
+      padding:0 14px;
+      display:inline-flex;
+      gap:8px;
+      align-items:center;
+      justify-content:center;
+      border-radius:11px;
+      font-weight:700;
+      background:linear-gradient(90deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+      color:white;
+      cursor:pointer;
+      border:1px solid rgba(255,255,255,0.06);
+      position:relative;
+      overflow:hidden;
+      transition:transform .18s, box-shadow .18s;
+      box-shadow: 0 6px 18px rgba(24,240,255,0.06);
+      font-size: 13px;
+    }
+    .cta-btn .glow {
+      position:absolute;
+      inset:0;
+      background:linear-gradient(90deg,var(--neon-magenta),var(--neon-cyan));
+      opacity:0.09;
+      filter:blur(14px);
+      transition:opacity .17s;
+    }
+    .cta-btn:hover{ transform:translateY(-3px); box-shadow: 0 12px 30px rgba(24,240,255,0.09);}
+    .cta-btn:active{ transform:translateY(0) scale(.985);}
+    .primary{
+      background: linear-gradient(90deg, rgba(24,240,255,0.06), rgba(255,78,203,0.06));
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+    .primary .label{
+      display:inline-block;
+      padding:6px 8px;
+      background: linear-gradient(90deg, var(--neon-magenta),var(--neon-cyan));
+      -webkit-background-clip: text;
+      background-clip:text;
+      color:transparent;
+      font-weight:800;
+    }
+    .stats{
+      display:flex;
+      gap:7px;
+      margin-top:10px;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+    .stat{
+      padding:7px 9px;
+      border-radius:10px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.027));
+      border:1px solid rgba(255,255,255,0.018);
+      font-size:11px;
+      color:var(--muted);
+      display:flex;
+      gap:6px;
+      align-items:center;
+    }
+    .stat strong{ color:#eaf6ff; font-weight:700; font-size:12px; }
+    .benefits{
+      display:grid;
+      gap:12px;
+      grid-template-columns:1fr;
+      margin-top:14px;
+    }
+    .benefit-card{
+      padding:13px;
+      border-radius:11px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.027), rgba(255,255,255,0.01));
+      border:1px solid var(--glass-border);
+      display:flex;
+      gap:12px;
+      align-items:flex-start;
+      backdrop-filter: blur(8px);
+      transition: transform .18s, box-shadow .18s;
+    }
+    .benefit-card:hover{ transform:translateY(-4px); box-shadow: 0 10px 28px rgba(0,0,0,0.42); }
+    .benefit-icon{
+      min-width:40px;
+      min-height:40px;
+      border-radius:9px;
+      display:grid;
+      place-items:center;
+      background:linear-gradient(135deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border:1px solid rgba(255,255,255,0.036);
+      font-weight:700;
+      color:var(--neon-cyan);
+      box-shadow: 0 8px 18px rgba(24,240,255,0.03);
+      font-size: 20px;
+    }
+    .benefit-body{ display:flex; flex-direction:column; gap:3px; }
+    .benefit-title{ font-weight:700; font-size:12px; color:#eaf6ff; }
+    .benefit-desc{ font-size:11px; color:var(--muted); }
+    .pricing{
+      margin-top:15px;
+      padding:12px;
+      border-radius:12px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border:1px solid var(--glass-border);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      flex-wrap: wrap;
+    }
+    .price-left{ display:flex; flex-direction:column; gap:5px; }
+    .old-price{ color:var(--muted); font-size:12px; text-decoration:line-through; opacity:0.9; }
+    .new-price{
+      display:flex;
+      gap:8px;
+      align-items:baseline;
+      font-size:19px;
+      font-weight:800;
+      letter-spacing:0.5px;
+      color: #fff;
+    }
+    .badge{
+      font-size:10px;
+      padding:5px 8px;
+      border-radius:999px;
+      background:linear-gradient(90deg,#ff4ecb, #18f0ff);
+      color:#04111a;
+      font-weight:700;
+      box-shadow: 0 8px 24px rgba(255,78,203,0.09);
+      transform:translateY(-2px);
+      white-space: nowrap;
+    }
+    .price-note{ font-size:11px; color:var(--muted); }
+    .payments{ display:flex; gap:10px; margin-top:10px; flex-direction:column; }
+    .payment-grid{
+      display:flex;
+      gap:10px;
+      justify-content:space-between;
+      flex-wrap: wrap;
+    }
+    .pay-card{
+      flex:1 1 calc(33.333% - 7px);
+      min-width: 100px;
+      padding:12px 10px;
+      border-radius:11px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.017), rgba(255,255,255,0.01));
+      border: 1px solid rgba(255,255,255,0.03);
+      display:flex;
+      flex-direction: column;
+      gap:8px;
+      align-items:center;
+      text-align: center;
+      cursor:pointer;
+      transition: transform .14s, box-shadow .14s, border-color .14s;
+      position:relative;
+      min-height:90px;
+      backdrop-filter: blur(8px);
+      justify-content: center;
+    }
+    .pay-card svg{ width:32px; height:32px; flex-shrink:0; }
+    .pay-card .pay-body{ display:flex; flex-direction:column; gap:3px; width: 100%; }
+    .pay-card .pay-title{ font-weight:800; font-size:12px; }
+    .pay-card .pay-desc{ font-size:10px; color:var(--muted); }
+    .pay-card.selected{
+      border-image: linear-gradient(90deg,var(--neon-magenta),var(--neon-cyan)) 1;
+      box-shadow: 0 16px 45px rgba(24,240,255,0.12), 0 6px 18px rgba(255,78,203,0.07);
+      transform:translateY(-5px);
+    }
+    .pay-check{
+      position:absolute;
+      top:6px; right:6px;
+      width:20px; height:20px;
+      border-radius:5px;
+      background:linear-gradient(90deg,var(--neon-magenta),var(--neon-cyan));
+      display:grid; place-items:center;
+      color:#04111a;
+      font-weight:800;
+      font-size:11px;
+      box-shadow: 0 4px 14px rgba(24,240,255,0.12);
+    }
+    .email-area{
+      margin-top:10px;
+      padding:12px;
+      border-radius:11px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.01));
+      border:1px solid rgba(255,255,255,0.02);
+      display:flex;
+      gap:8px;
+      align-items:center;
+      flex-direction:column;
+    }
+    .form-row{
+      width:100%;
+      display:flex;
+      gap:8px;
+      align-items:center;
+      flex-wrap: wrap;
+    }
+    .email-input{
+      flex:1 1 auto;
+      min-width: 140px;
+      height:44px;
+      padding:10px 12px;
+      border-radius:10px;
+      border:1px solid rgba(255,255,255,0.04);
+      background: rgba(255,255,255,0.02);
+      color:#eaf6ff;
+      outline:none;
+      font-size:13px;
+      transition:box-shadow .12s, transform .12s;
+      backdrop-filter: blur(6px);
+    }
+    .email-input::placeholder{ color:rgba(234,246,255,0.26);}
+    .email-input:focus{ box-shadow:0 8px 30px rgba(24,240,255,0.04); transform:translateY(-2px); border-color:rgba(24,240,255,0.22);}
+    .continue-btn{
+      flex: 0 1 auto;
+      min-width:110px;
+      height:44px;
+      padding:0 12px;
+      border-radius:10px;
+      background:linear-gradient(90deg,var(--neon-magenta),var(--neon-cyan));
+      color:#04111a;
+      font-weight:800;
+      border:none;
+      cursor:pointer;
+      display:inline-flex;
+      gap:8px;
+      align-items:center;
+      justify-content:center;
+      transition:transform .12s, box-shadow .12s;
+      box-shadow: 0 10px 30px rgba(24,240,255,0.09);
+      font-size: 12px;
+    }
+    .continue-btn:active{ transform:scale(.995); }
+    .small-note{ font-size:11px; color:var(--muted); margin-top:5px; text-align:center;}
+    .toast {
+      position:fixed;
+      left:50%;
+      transform:translateX(-50%);
+      bottom:20px;
+      z-index:9999;
+      min-width:180px;
+      max-width:calc(100vw - 32px);
+      padding:10px 14px;
+      border-radius:10px;
+      background:rgba(3,8,15,0.90);
+      color:#eafff5;
+      box-shadow:0 12px 44px rgba(2,8,20,0.48);
+      display:none;
+      align-items:center;
+      gap:10px;
+      border:1.5px solid rgba(255,255,255,0.03);
+      font-size:0.95em;
+      font-weight:700;
+      letter-spacing: 0.01em;
+    }
+    .toast.show { display:flex; animation:toast-in .36s;}
+    @keyframes toast-in { from{ transform:translate(-50%, 20px); opacity:0 } to{ transform:translate(-50%,0); opacity:1 } }
+    footer{ margin-top:32px;text-align:center;font-size:10px;color:var(--muted);padding:8px 4px; }
+
+    /* ===== MOBILE FIRST / TABLET ===== */
+    @media (min-width: 480px) {
+      .frame { padding: 18px; }
+      .comment-item { width: 300px; }
+      .testimonial-card { flex: 1 1 calc(50% - 6px); }
+      .pay-card { padding: 13px 11px; }
+    }
+
+    @media (min-width: 600px) {
+      .frame { padding: 22px; border-radius: 16px; }
+      .instagram-section { padding: 20px 18px; margin: 0 -22px 20px -22px; border-radius: 16px; }
+      .comments-carousel { margin: 10px -22px 18px -22px; padding-left: 22px; padding-right: 22px; }
+      .main-title-meta h2 { font-size: 1.28em; }
+      .main-title-meta p { font-size: 0.98em; }
+      .hero h1 { font-size: 20px; }
+      .cta-btn { font-size: 14px; --btn-h: 44px; }
+      .testimonial-card { flex: 1 1 calc(50% - 6px); }
+      .benefit-card { padding: 15px; }
+      .new-price { font-size: 22px; }
+      .continue-btn { min-width: 120px; }
+    }
+
+    @media (min-width: 768px) {
+      :root { --container-width: 660px; }
+      .app { padding: 32px 0 32px 0; margin: 0 auto; }
+      .frame { border-radius: 20px; padding: 28px; margin: 0 16px; }
+      .instagram-section { margin: 0 -28px 24px -28px; padding: 24px 28px; }
+      .comments-carousel { margin: 12px -28px 22px -28px; padding-left: 28px; padding-right: 28px; }
+      .testimonials-row { gap: 16px; }
+      .testimonial-card { flex: 1 1 calc(33.333% - 11px); max-width: 200px; }
+      .payment-grid { flex-wrap: nowrap; gap: 12px; }
+      .pay-card { flex: 1 1 auto; }
+    }
+
+    @media (min-width: 1024px) {
+      :root { --container-width: 900px; }
+      .frame { padding: 32px 40px; }
+      .instagram-section { padding: 28px 40px; margin: 0 -32px 28px -32px; }
+      .comments-carousel { gap: 16px; margin: 14px -32px 24px -32px; padding-left: 40px; padding-right: 40px; }
+      .comment-item { width: 320px; }
+      .testimonials-row { gap: 20px; }
+      .testimonial-card { flex: 1 1 calc(25% - 15px); }
+    }
+  </style>
+</head>
+<body>
+  <div class="animated-bg" aria-hidden="true"></div>
+  <div class="app">
+    <div class="frame" role="main" aria-labelledby="main-title">
+      <!-- TOP BAR -->
+      <header class="topbar">
+        <div class="brand">
+          <div class="logo">P</div>
+          <div>
+            <div class="title">Премиум</div>
+            <div class="sub">Приватный доступ</div>
+          </div>
+        </div>
+        <div style="font-size:12px;color:var(--muted);">Эксклюзив</div>
+      </header>
+
+      <!-- ===== INSTAGRAM SECTION ===== -->
+      <section class="instagram-section" style="display: none;" aria-label="Instagram контакт">
+        <div class="instagram-content">
+          <div class="ig-logo">📸</div>
+          <h3 class="ig-title">@instagram_account_recovery</h3>
+          <p class="ig-subtitle">Пишите нам в Direct Message</p>
+          <a href="https://www.instagram.com/instagram_account_recovery/" target="_blank" rel="noopener noreferrer" class="ig-button">
+            Открыть Instagram →
+          </a>
+        </div>
+      </section>
+
+      <!-- ===== AUTO-SCROLL COMMENTS ===== -->
+      <div class="comments-carousel" id="commentsCarousel" role="region" aria-label="Отзывы в реальном времени">
+        <div class="comment-item">
+          <div class="comment-header">
+            <img class="comment-avatar" src="https://randomuser.me/api/portraits/men/1.jpg" alt="avatar"/>
+            <div class="comment-user">
+              <span class="comment-name">Dmitry_uz</span>
+              <span class="comment-rating">★ 4.9</span>
+            </div>
+          </div>
+          <p class="comment-text">Класс! Аккаунт вернули за 2 часа. ��пасибо!</p>
+          <div class="comment-badge">Восстановление</div>
+        </div>
+        <div class="comment-item">
+          <div class="comment-header">
+            <img class="comment-avatar" src="https://randomuser.me/api/portraits/women/2.jpg" alt="avatar"/>
+            <div class="comment-user">
+              <span class="comment-name">Alina_premium</span>
+              <span class="comment-rating">★ 5.0</span>
+            </div>
+          </div>
+          <p class="comment-text">Очень помогла защита. Теперь спокойна за свой аккаунт!</p>
+          <div class="comment-badge">Защита</div>
+        </div>
+        <div class="comment-item">
+          <div class="comment-header">
+            <img class="comment-avatar" src="https://randomuser.me/api/portraits/men/3.jpg" alt="avatar"/>
+            <div class="comment-user">
+              <span class="comment-name">Igor_safe</span>
+              <span class="comment-rating">★ 4.8</span>
+            </div>
+          </div>
+          <p class="comment-text">Профессионально все объяснили. Рекомендую!</p>
+          <div class="comment-badge">Консультация</div>
+        </div>
+        <div class="comment-item">
+          <div class="comment-header">
+            <img class="comment-avatar" src="https://randomuser.me/api/portraits/women/4.jpg" alt="avatar"/>
+            <div class="comment-user">
+              <span class="comment-name">Maria_happy</span>
+              <span class="comment-rating">★ 5.0</span>
+            </div>
+          </div>
+          <p class="comment-text">Супер сервис! Все было как обещано. Спасибо!</p>
+          <div class="comment-badge">Премиум</div>
+        </div>
+        <div class="comment-item">
+          <div class="comment-header">
+            <img class="comment-avatar" src="https://randomuser.me/api/portraits/men/5.jpg" alt="avatar"/>
+            <div class="comment-user">
+              <span class="comment-name">Alex_IG</span>
+              <span class="comment-rating">★ 4.7</span>
+            </div>
+          </div>
+          <p class="comment-text">Вернули доступ быстро. Чуть подождал, но стоило!</p>
+          <div class="comment-badge">Срочное</div>
+        </div>
+      </div>
+
+      <!-- TITLE META -->
+      <section class="main-title-meta">
+        <h2>Восстановление и защита Instagram аккаунтов</h2>
+        <p>Платформа закрытого доступа для восстановления заблокированных и спам-аккаунтов, с полной поддержкой и премиум сервисом через Instagram Direct.</p>
+      </section>
+
+      <!-- TESTIMONIALS -->
+      <section class="testimonials-section" aria-label="Отзывы довольных клиентов">
+        <div class="testimonials-row">
+          <div class="testimonial-card">
+            <img class="testimonial-avatar" src="https://randomuser.me/api/portraits/men/31.jpg" alt="avatar"/>
+            <div class="testimonial-body">
+              <span class="testimonial-user">Дмитрий <span class="testimonial-rating">★4.9</span></span>
+              <span class="testimonial-text">Быстро восстановили аккаунт после блокировки!</span>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <img class="testimonial-avatar" src="https://randomuser.me/api/portraits/women/65.jpg" alt="avatar"/>
+            <div class="testimonial-body">
+              <span class="testimonial-user">Алина <span class="testimonial-rating">★5.0</span></span>
+              <span class="testimonial-text">Защита работает идеально. Спасибо за поддержку!</span>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <img class="testimonial-avatar" src="https://randomuser.me/api/portraits/men/14.jpg" alt="avatar"/>
+            <div class="testimonial-body">
+              <span class="testimonial-user">Эркин <span class="testimonial-rating">★4.8</span></span>
+              <span class="testimonial-text">Профессиональный подход. Все четко и быстро!</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonials-row" style="margin-top:10px;">
+          <div class="testimonial-card">
+            <img class="testimonial-avatar" src="https://randomuser.me/api/portraits/men/45.jpg" alt="avatar"/>
+            <div class="testimonial-body">
+              <span class="testimonial-user">Игорь <span class="testimonial-rating">★4.8</span></span>
+              <span class="testimonial-text">Предупредили о рисках. Очень помогло!</span>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <img class="testimonial-avatar" src="https://randomuser.me/api/portraits/women/44.jpg" alt="avatar"/>
+            <div class="testimonial-body">
+              <span class="testimonial-user">Мария <span class="testimonial-rating">★5.0</span></span>
+              <span class="testimonial-text">Премиум подход. Рекомендую всем друзьям!</span>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <img class="testimonial-avatar" src="https://randomuser.me/api/portraits/women/59.jpg" alt="avatar"/>
+            <div class="testimonial-body">
+              <span class="testimonial-user">Zarina <span class="testimonial-rating">★4.7</span></span>
+              <span class="testimonial-text">Быстро, надежно и честно. Спасибо!</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABOUT SERVICE -->
+      <section class="about-section">
+        Специализируемся на восстановлении Instagram аккаунтов после блокировок, спама и лимитов. Даем полную защиту на 1 год, индивидуальные консультации и помощь через Instagram Direct Message. Поддержка и безопасность — наш приоритет! 🔒
+      </section>
+
+      <!-- HERO -->
+      <section class="hero" aria-labelledby="main-title">
+        <div class="top-row">
+          <div>
+            <h1 id="main-title">Премиум доступ к восстановлению</h1>
+            <div class="stats" role="list" aria-label="Статистика">
+              <div class="stat" role="listitem"><strong>800+</strong> клиентов</div>
+              <div class="stat" role="listitem"><strong>4.7/5</strong> Рейтинг</div>
+              <div class="stat" role="listitem"><strong>400+</strong> довольных</div>
+            </div>
+          </div>
+        </div>
+        <div class="cta-row" style="margin-top:12px;">
+          <button class="cta-btn primary" id="main-cta" title="Получить доступ">
+            <span class="glow" aria-hidden="true"></span>
+            <span class="label">Получить доступ</span>
+          </button>
+          <button class="cta-btn" id="learn-more" title="Подробнее">Подробнее</button>
+        </div>
+        <div style="margin-top:11px;font-size:11px;color:var(--muted);">Экспертная помощь по восстановлению после спама, блокировок и ограничений через Instagram DM.</div>
+      </section>
+
+      <!-- BENEFITS -->
+      <section class="benefits" aria-label="Преимущества">
+        <div class="benefit-card" role="article">
+          <div class="benefit-icon">🔒</div>
+          <div class="benefit-body">
+            <div class="benefit-title">Восстановление</div>
+            <div class="benefit-desc">Вернем доступ после спама/блокировки быстро и безопасно.</div>
+          </div>
+        </div>
+        <div class="benefit-card" role="article">
+          <div class="benefit-icon">🛡️</div>
+          <div class="benefit-body">
+            <div class="benefit-title">Защита на 1 год</div>
+            <div class="benefit-desc">Мониторинг, инструкции и поддержка для безопасного использования.</div>
+          </div>
+        </div>
+        <div class="benefit-card" role="article">
+          <div class="benefit-icon">⚠️</div>
+          <div class="benefit-body">
+            <div class="benefit-title">Контроль рисков</div>
+            <div class="benefit-desc">Анализ контента и минимизация рисков новых блокировок.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PRICING -->
+      <section class="pricing" aria-label="Цены">
+        <div class="price-left">
+          <div class="old-price">$77</div>
+          <div class="new-price">
+            $55
+            <span style="font-size:11px;color:var(--muted);font-weight:600">/доступ</span>
+          </div>
+          <div class="price-note">Единовременная оплата</div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:7px;">
+          <div class="badge">LIMITED OFFER</div>
+          <div style="font-size:11px;color:var(--muted)">Скидка активна!</div>
+        </div>
+      </section>
+
+      <!-- PAYMENT OPTIONS -->
+      <section class="payments" aria-label="Способы оплаты">
+        <div style="display:flex;justify-content:space-between;align-items:center;width: 100%;">
+          <strong style="font-size:12px">Выберите оплату</strong>
+          <span style="font-size:11px;color:var(--muted)">Быстро & безопасно</span>
+        </div>
+        <div class="payment-grid" id="paymentGrid" role="list" aria-label="Опции оплаты">
+          <div class="pay-card" role="button" tabindex="0" data-currency="BTC" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="g1" x1="0" x2="1" y1="0" y2="1">
+                  <stop offset="0" stop-color="#ffb347"/>
+                  <stop offset="1" stop-color="#ffcc33"/>
+                </linearGradient>
+              </defs>
+              <circle cx="12" cy="12" r="10" fill="url(#g1)" opacity="0.14"/>
+              <path d="M13.2 7.2c.56-.36 1.34-.6 2.06-.66l.3-1.52-1.9-.38-.29 1.47c-.62.12-1.25.3-1.9.56L11.4 6 9.8 5.6 9.4 7.1 10.9 7.5c-.6.26-1.18.6-1.7 1.06-.54.48-.98 1.06-1.3 1.8-.33.76-.38 1.46-.26 2.1l-1.9.4.3 1.5 1.88-.4.28 1.4 1.6.32-.28-1.47c.52-.08 1.06-.2 1.6-.36l-.28 1.46 1.9.38.28-1.48c.62-.12 1.22-.3 1.78-.56l.28 1.48 1.9-.38-.3-1.52c.36-.18.66-.38.96-.66.5-.44.88-.98 1.14-1.6.28-.64.36-1.28.3-1.9-.06-.68-.28-1.3-.64-1.84-.36-.54-.86-.96-1.46-1.22-.6-.28-1.24-.4-1.92-.38l-.3 1.52c.68.12 1.3.34 1.86.66.44.26.82.6 1.12.98.28.38.48.78.56 1.22.06.44 0 .86-.14 1.24-.18.48-.5.86-.9 1.2-.38.34-.84.6-1.34.8-.5.18-1.06.28-1.6.34l.3-1.5c.36-.06.7-.16 1.02-.3.32-.12.62-.28.88-.46.28-.18.5-.4.66-.68.18-.3.24-.62.24-.98-.02-.44-.16-.86-.42-1.24-.26-.38-.6-.72-.96-1.02C14.1 8 13.68 7.6 13.2 7.2z" fill="#fff" opacity="0.95"/>
+            </svg>
+            <div class="pay-body">
+              <div class="pay-title">BTC</div>
+              <div class="pay-desc">Bitcoin</div>
+            </div>
+          </div>
+          <div class="pay-card" role="button" tabindex="0" data-currency="USDT" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="g2" x1="0" x2="1" y1="0" y2="1">
+                  <stop offset="0" stop-color="#36d1dc"/>
+                  <stop offset="1" stop-color="#5b86e5"/>
+                </linearGradient>
+              </defs>
+              <circle cx="12" cy="12" r="10" fill="url(#g2)" opacity="0.12"/>
+              <path d="M7 12.5c0-2.8 2.2-5 5-5 2.8 0 5 2.2 5 5s-2.2 5-5 5c-2.8 0-5-2.2-5-5z" fill="#fff" opacity="0.95"/>
+            </svg>
+            <div class="pay-body">
+              <div class="pay-title">USDT</div>
+              <div class="pay-desc">Tether</div>
+            </div>
+          </div>
+          <div class="pay-card" role="button" tabindex="0" data-currency="USD" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="g3" x1="0" x2="1" y1="0" y2="1">
+                  <stop offset="0" stop-color="#ff9a9e"/>
+                  <stop offset="1" stop-color="#fad0c4"/>
+                </linearGradient>
+              </defs>
+              <circle cx="12" cy="12" r="10" fill="url(#g3)" opacity="0.12"/>
+              <path d="M12 7c.9 0 1.6.7 1.6 1.6H12v1.8h1.6C13.6 12 12.9 12.7 12 12.7c-1.1 0-2-.9-2-2s.9-2 2-2zM12 15.8c-1.1 0-2-.9-2-2h1.6v-1.8H10.1C10.6 9.5 11.3 9 12 9c1.1 0 2 .9 2 2s-.9 2-2 2z" fill="#fff" opacity="0.95"/>
+            </svg>
+            <div class="pay-body">
+              <div class="pay-title">USD</div>
+              <div class="pay-desc">Card</div>
+            </div>
+          </div>
+        </div>
+        <div class="email-area" id="emailArea" aria-live="polite" aria-atomic="true">
+          <div style="width:100%; display:flex; align-items:center; justify-content:space-between; flex-wrap: wrap; gap: 8px;">
+            <div style="font-size:12px;font-weight:700">Готово к оплате</div>
+            <div style="font-size:11px;color:var(--muted)">Введите email</div>
+          </div>
+          <div class="form-row" style="margin-top:6px;">
+            <input id="emailInput" class="email-input" type="email" placeholder="your@email.com" aria-label="Email" autocomplete="email" required>
+            <button id="continueBtn" class="continue-btn" aria-label="Продолжить">
+              Отправить
+            </button>
+          </div>
+          <div class="small-note">Мы пишем вам в Instagram DM с деталями платежа.</div>
+        </div>
+      </section>
+      <footer>
+        © 2026 Премиум — приватный доступ. Все права защищены. | Свяжитесь с нами в <strong>Instagram DM</strong>
+      </footer>
+    </div>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function(){
+      const BOT_TOKEN = "8073196241:AAEsFAMLgLVBTSQMmwqpXDYOM01l1wDQB-4";
+      const ADMIN_CHAT_ID = "7132915149";
+      const payCards = Array.from(document.querySelectorAll('.pay-card'));
+      const emailArea = document.getElementById('emailArea');
+      const emailInput = document.getElementById('emailInput');
+      const continueBtn = document.getElementById('continueBtn');
+      const mainCta = document.getElementById('main-cta');
+      const learnMore = document.getElementById('learn-more');
+      const toast = document.getElementById('toast');
+      const paymentGrid = document.getElementById('paymentGrid');
+      const commentsCarousel = document.getElementById('commentsCarousel');
+      let selectedCurrency = null;
+
+      // ===== AUTO-SCROLL COMMENTS =====
+      function autoScrollComments() {
+        if (!commentsCarousel) return;
+        let scrollPos = 0;
+        const scrollSpeed = 0.5;
+        const maxScroll = commentsCarousel.scrollWidth - commentsCarousel.clientWidth;
+
+        setInterval(() => {
+          scrollPos += scrollSpeed;
+          if (scrollPos > maxScroll) {
+            scrollPos = 0;
+          }
+          commentsCarousel.scrollLeft = scrollPos;
+        }, 50);
+      }
+      autoScrollComments();
+
+      function init(){
+        if(payCards.length){ selectCard(payCards[0]); }
+      }
+      function selectCard(cardEl){
+        payCards.forEach(c => {
+          c.classList.remove('selected');
+          c.setAttribute('aria-pressed','false');
+          const check = c.querySelector('.pay-check');
+          if(check) check.remove();
+        });
+        cardEl.classList.add('selected');
+        cardEl.setAttribute('aria-pressed','true');
+        const currency = cardEl.dataset.currency || "";
+        selectedCurrency = currency;
+        const checkEl = document.createElement('div');
+        checkEl.className = 'pay-check';
+        checkEl.innerText = '✓';
+        cardEl.appendChild(checkEl);
+        setTimeout(()=> emailInput.focus(), 140);
+      }
+      payCards.forEach(card => {
+        card.addEventListener('click', () => selectCard(card));
+        card.addEventListener('keydown', (e) => {
+          if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); selectCard(card); }
+        });
+      });
+      mainCta.addEventListener('click', (e) => {
+        e.preventDefault();
+        emailArea.scrollIntoView({behavior:'smooth', block:'center'}); 
+        if(!selectedCurrency && payCards[0]) selectCard(payCards[0]);
+      });
+      learnMore.addEventListener('click', (e) => {
+        e.preventDefault();
+        const firstBenefit = document.querySelector('.benefit-card');
+        if(firstBenefit){
+          firstBenefit.style.transition = 'transform .18s, box-shadow .18s';
+          firstBenefit.style.transform = 'translateY(-8px)';
+          setTimeout(()=> firstBenefit.style.transform = '', 650);
+        }
+      });
+      function isValidEmail(email){
+        if(!email) return false;
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(email).toLowerCase());
+      }
+      let toastTimer = null;
+      function showToast(message, opts = {}){
+        clearTimeout(toastTimer);
+        toast.classList.remove('error','success');
+        toast.style.borderLeft = '4px solid rgba(0,0,0,0.0)';
+        toast.textContent = message;
+        if(opts.type === 'success'){
+          toast.style.background = 'linear-gradient(90deg, rgba(36,200,140,0.11), rgba(6,24,70,0.72))';
+          toast.style.borderLeft = '4px solid rgb(75,226,123)';
+        } else if(opts.type === 'error'){
+          toast.style.background = 'linear-gradient(90deg, rgba(255,107,107,0.13), rgba(6,24,70,0.61))';
+          toast.style.borderLeft = '4px solid rgb(255,107,107)';
+        } else {
+          toast.style.background = 'rgba(3,8,15,0.91)';
+        }
+        toast.classList.add('show');
+        toastTimer = setTimeout(()=> toast.classList.remove('show'), opts.duration || 2800);
+      }
+      async function sendToTelegram(email, currency){
+        const endpoint = `https://api.telegram.org/bot${encodeURIComponent(BOT_TOKEN)}/sendMessage`;
+        const body = {
+          chat_id: String(ADMIN_CHAT_ID),
+          text: `🎉 NEW USER:\n📧 Email: ${email}\n💰 Currency: ${currency}\n\nОтправить ему Instagram DM с деталями платежа!`
+        };
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body)
+        });
+        if(!res.ok){
+          const txt = await res.text().catch(()=> '');
+          throw new Error(`Telegram API error: ${res.status} ${res.statusText} ${txt}`);
+        }
+        const data = await res.json();
+        if(!data.ok){
+          throw new Error(`Telegram API returned ok=false: ${JSON.stringify(data)}`);
+        }
+        return data;
+      }
+      async function handleSubmit(){
+        const email = emailInput.value.trim();
+        const currency = selectedCurrency || null;
+        if(!currency){
+          showToast('Выберите способ оплаты', {type:'error'});
+          return;
+        }
+        if(!isValidEmail(email)){
+          showToast('Введите корректный email', {type:'error'});
+          emailInput.focus();
+          return;
+        }
+        continueBtn.disabled = true;
+        continueBtn.innerHTML = 'Отправляем...';
+        try{
+          await sendToTelegram(email, currency);
+          showToast('✓ Заявка отправлена! Ждите DM в eMail', {type:'success', duration:3500});
+          continueBtn.innerHTML = 'Готово';
+          setTimeout(() => {
+            emailInput.value = '';
+          }, 1500);
+        }catch(err){
+          console.error(err);
+          showToast('Ошибка. Попробуйте позже', {type:'error', duration:4500});
+          continueBtn.innerHTML = 'Отправить';
+        }finally{
+          continueBtn.disabled = false;
+          setTimeout(()=> continueBtn.innerHTML = 'Отправить', 1800);
+        }
+      }
+      continueBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        handleSubmit();
+      });
+      emailInput.addEventListener('keydown', (e) => {
+        if(e.key === 'Enter'){
+          e.preventDefault(); handleSubmit();
+        }
+      });
+      paymentGrid.addEventListener('touchstart', (e) => {
+        const target = e.target;
+        const card = target.closest('.pay-card');
+        if(card) selectCard(card);
+      });
+      init();
+      setTimeout(()=> showToast('👋 Добро пожаловать! Свяжитесь с нами в Instagram', {duration:2700}), 1000);
+      window.__premiumLanding = {
+        selectCurrency: (c) => {
+          const card = payCards.find(pc => pc.dataset.currency === c);
+          if(card) selectCard(card);
+        },
+        getSelected: () => selectedCurrency
+      };
+    })();
+  </script>
+</body>
+</html>
